@@ -1,0 +1,129 @@
+.lanterns-overlay,
+.lanterns-overlay * {
+  pointer-events: none !important;
+}
+
+.lanterns-overlay {
+  position: fixed;
+  top: 32px;
+  left: 24px;
+  z-index: 9999;
+  user-select: none;
+  opacity: 0.8;
+}
+
+.lanterns-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.lanterns-lantern {
+  width: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 2px;
+  will-change: transform;
+  filter: drop-shadow(0 4px 6px rgba(108, 6, 6, 0.28));
+}
+
+.lanterns-first {
+  animation: lanterns-sway 2.7s ease-in-out infinite;
+}
+
+.lanterns-second {
+  animation: lanterns-sway 2.7s ease-in-out infinite;
+  animation-delay: -1.35s;
+}
+
+.lanterns-knot {
+  width: 16px;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffe3a2, #efc25b);
+}
+
+.lanterns-rope {
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(180deg, #f8d888, #d8ad49);
+}
+
+.lanterns-body {
+  position: relative;
+  width: 54px;
+  height: 64px;
+  border-radius: 26px;
+  border: 2px solid #f7d47e;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 214, 167, 0.72) 0%, rgba(255, 214, 167, 0) 48%),
+    linear-gradient(180deg, #ff5050 0%, #ec2424 60%, #cf0f17 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lanterns-char {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  color: #ffe8a9;
+  text-shadow: 0 1px 0 rgba(124, 21, 6, 0.45);
+  z-index: 2;
+  animation: lanterns-fade-in 0.8s ease-out forwards;
+}
+
+@keyframes lanterns-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.lanterns-rib {
+  position: absolute;
+  top: -5%;
+  bottom: -5%;
+  width: 100%;
+  border: 1px solid rgba(255, 223, 159, 0.4);
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.lanterns-rib-left {
+  left: -40%;
+}
+
+.lanterns-rib-right {
+  right: -40%;
+}
+
+.lanterns-tassel {
+  width: 7px;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f8d888 0%, #eebf57 100%);
+  box-shadow: inset 0 -5px 0 rgba(198, 25, 24, 0.28);
+}
+
+@keyframes lanterns-sway {
+  0% {
+    transform: rotate(-6deg);
+  }
+
+  50% {
+    transform: rotate(6deg);
+  }
+
+  100% {
+    transform: rotate(-6deg);
+  }
+}
